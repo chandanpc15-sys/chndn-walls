@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHNDN WALLS — Normal & Anime Wallpaper Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Bangers&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070e;
+      --accent: #00f0ff;
+      --accent-2: #8b5cf6;
+      --card: rgba(13, 18, 32, 0.72);
+      --border: rgba(56, 189, 248, 0.22);
+    }
+
+    /* Anime Mode Theme Overrides */
+    body.anime-mode {
+      --bg: #090414;
+      --accent: #ff2e93;
+      --accent-2: #ffd000;
+      --card: rgba(25, 8, 42, 0.78);
+      --border: rgba(255, 46, 147, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: #f8fafc;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.6s ease;
+    }
+
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    body.anime-mode .anime-title {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 22px rgba(255, 46, 147, 0.65), 3px 3px 0px rgba(0, 240, 255, 0.65);
+    }
+
+    /* Ambient Orbs (Normal Mode) */
+    .bg-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: -2;
+      transition: background 0.6s ease;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--accent); top: -100px; left: -100px; }
+    .orb-2 { width: 460px; height: 460px; background: var(--accent-2); bottom: -120px; right: -100px; animation-delay: -5s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(70px, 50px) scale(1.15); }
+    }
+
+    /* Anime FX Canvas (Speed Lines + Sakura Petals) */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Glass Card */
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      transition: border-color 0.4s ease, background 0.4s ease, transform 0.3s ease;
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Mode Toggle Button */
+    .mode-pill {
+      position: relative;
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 4px;
+    }
+    .mode-btn {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .mode-btn.active-normal {
+      background: linear-gradient(90deg, #00f0ff, #6366f1);
+      color: #020617;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
+    }
+    .mode-btn.active-anime {
+      background: linear-gradient(90deg, #ff2e93, #ffd000);
+      color: #160426;
+      box-shadow: 0 0 22px rgba(255, 46, 147, 0.65);
+    }
+
+    /* Wallpaper Card */
+    .wall-card {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .wall-card:hover {
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 26px var(--accent);
+      border-color: var(--accent);
+    }
+    .wall-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+    .wall-card:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Anime Glitch Hover Effect */
+    body.anime-mode .wall-card:hover img {
+      animation: animeZoomShake 0.35s ease-in-out;
+      filter: contrast(1.15) saturate(1.25);
+    }
+    @keyframes animeZoomShake {
+      0% { transform: scale(1.06) translate(0, 0); }
+      25% { transform: scale(1.11) translate(-3px, 2px); }
+      50% { transform: scale(1.1) translate(3px, -2px); }
+      75% { transform: scale(1.12) translate(-2px, -1px); }
+      100% { transform: scale(1.1) translate(0, 0); }
+    }
+
+    /* Slash Wipe Flash when switching to Anime Mode */
+    #slashFlash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: linear-gradient(135deg, transparent 45%, #ff2e93 48%, #ffffff 50%, #00f0ff 52%, transparent 55%);
+      transform: translateX(-120%) skewX(-20deg);
+      opacity: 0;
+    }
+    #slashFlash.play {
+      animation: slashAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slashAnim {
+      0% { transform: translateX(-120%) skewX(-20deg); opacity: 1; }
+      100% { transform: translateX(120%) skewX(-20deg); opacity: 0; }
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <canvas id="fxCanvas"></canvas>
+  <div id="slashFlash"></div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 pt-4">
+    <nav class="max-w-7xl mx-auto glass rounded-2xl px-5 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-slate-950" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+          CW
+        </div>
+        <span class="font-bold text-lg tracking-wider anime-title">CHNDN WALLS</span>
+      </a>
+
+      <!-- Switch between NORMAL & ANIME Effect -->
+      <div class="mode-pill">
+        <button id="btnNormal" class="mode-btn active-normal" onclick="setMode('normal')">
+          NORMAL FX
+        </button>
+        <button id="btnAnime" class="mode-btn text-slate-300" onclick="setMode('anime')">
+          ANIME FX ⚡
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="min-h-[82vh] flex flex-col items-center justify-center text-center px-4 pt-28 pb-12">
+    <span id="modeBadge" class="glass px-4 py-1.5 rounded-full text-xs font-mono-tech mb-6" style="color: var(--accent);">
+      ● NORMAL SMOOTH PARTICLE MODE
+    </span>
+
+    <h1 class="text-5xl sm:text-7xl font-bold leading-tight mb-5 anime-title">
+      Dual-World <br />
+      <span class="text-gradient">4K Wallpaper Hub</span>
+    </h1>
+
+    <p class="text-slate-300 max-w-xl text-sm sm:text-base mb-8 leading-relaxed">
+      Switch instantly between <strong class="text-white">Normal Smooth Motion</strong> (floating stars &amp; glass glow) and <strong class="text-white">Anime Action FX</strong> (sakura petals, manga speed lines, slash transition &amp; neon impact hover).
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#gallery" class="px-7 py-3 rounded-xl font-bold text-sm text-slate-950 transition hover:scale-105" style="background: linear-gradient(90deg, var(--accent), var(--accent-2));">
+        Explore Gallery
+      </a>
+      <button onclick="setMode(currentMode === 'normal' ? 'anime' : 'normal')" class="glass px-7 py-3 rounded-xl font-bold text-sm hover:scale-105 transition">
+        Toggle Anime Mode
+      </button>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-8 pb-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal visible">
+      <div>
+        <p class="font-mono-tech text-xs uppercase tracking-widest mb-1" style="color: var(--accent);">Ultra HD Collection</p>
+        <h2 id="galleryTitle" class="text-3xl sm:text-4xl font-bold anime-title">Featured Wallpapers</h2>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="filterWalls('All')" class="glass px-4 py-2 rounded-full text-xs font-semibold hover:border-white transition">All</button>
+        <button onclick="filterWalls('Normal')" class="glass px-4 py-2 rounded-full text-xs font-semibold hover:border-cyan-400 transition">Normal</button>
+        <button onclick="filterWalls('Anime')" class="glass px-4 py-2 rounded-full text-xs font-semibold hover:border-pink-500 transition">Anime</button>
+      </div>
+    </div>
+
+    <div id="wallGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Contact Strip -->
+  <footer class="border-t border-slate-800/80 py-10 px-4 text-center">
+    <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-6 text-sm font-mono-tech text-slate-300 mb-4">
+      <span>📞 +91 98765 43210</span>
+      <a href="https://wa.me/919876543210" target="_blank" class="hover:text-emerald-400 transition">💬 WhatsApp</a>
+      <span>✉️ contact@chndnwalls.com</span>
+    </div>
+    <p class="text-xs text-slate-500">© 2026 CHNDN WALLS — Normal &amp; Anime FX Edition</p>
+  </footer>
+
+  <script>
+    const wallpapers = [
+      { title: 'Cyber City Rain', type: 'Normal', res: '4K • 3840×2160', img: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Sakura Spirit Blade', type: 'Anime', res: '8K • Neon FX', img: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Deep Space Nebula', type: 'Normal', res: '5K • 5120×2880', img: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Shibuya Night Glow', type: 'Anime', res: '4K • Anime Style', img: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Liquid Chrome Wave', type: 'Normal', res: '4K • OLED Dark', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Electric Samurai Dusk', type: 'Anime', res: '8K • Action FX', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85' }
+    ];
+
+    let currentMode = 'normal';
+    let currentFilter = 'All';
+
+    function renderWalls() {
+      const grid = document.getElementById('wallGrid');
+      const items = wallpapers.filter(w => currentFilter === 'All' || w.type === currentFilter);
+      grid.innerHTML = items.map(w => `
+        <div class="wall-card aspect-[16/10] group cursor-pointer">
+          <img src="${w.img}" alt="${w.title}" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent p-5 flex flex-col justify-between">
+            <div class="flex justify-between">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono-tech bg-slate-950/75 border border-white/15">${w.type}</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono-tech bg-slate-950/75 text-slate-300">${w.res}</span>
+            </div>
+            <div class="flex items-end justify-between">
+              <h3 class="text-lg font-bold text-white anime-title">${w.title}</h3>
+              <a href="${w.img}" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-950" style="background: var(--accent);">View</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterWalls(type) {
+      currentFilter = type;
+      renderWalls();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const body = document.body;
+      const btnNormal = document.getElementById('btnNormal');
+      const btnAnime = document.getElementById('btnAnime');
+      const badge = document.getElementById('modeBadge');
+      const flash = document.getElementById('slashFlash');
+
+      // Trigger Anime slash wipe effect
+      flash.classList.remove('play');
+      void flash.offsetWidth;
+      flash.classList.add('play');
+
+      if (mode === 'anime') {
+        body.classList.add('anime-mode');
+        btnAnime.classList.add('active-anime');
+        btnAnime.classList.remove('text-slate-300');
+        btnNormal.classList.remove('active-normal');
+        btnNormal.classList.add('text-slate-300');
+        badge.textContent = '⚡ ANIME ACTION FX: SPEED LINES + SAKURA ACTIVE';
+      } else {
+        body.classList.remove('anime-mode');
+        btnNormal.classList.add('active-normal');
+        btnNormal.classList.remove('text-slate-300');
+        btnAnime.classList.remove('active-anime');
+        btnAnime.classList.add('text-slate-300');
+        badge.textContent = '● NORMAL SMOOTH PARTICLE MODE';
+      }
+      initParticles();
+    }
+
+    // Dual-Mode Canvas Animation Engine
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = currentMode === 'anime' ? 65 : 55;
+      for (let i = 0; i < count; i++) {
+        if (currentMode === 'anime') {
+          // Sakura Petals
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: 4 + Math.random() * 6,
+            vx: -1.5 - Math.random() * 2,
+            vy: 1.5 + Math.random() * 2.5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.08
+          });
+        } else {
+          // Smooth Normal Floating Dots
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: 1.2 + Math.random() * 2.2,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45
+          });
+        }
+      }
+    }
+
+    function drawSpeedLines() {
+      const cx = width / 2;
+      const cy = height / 2;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 46, 147, 0.14)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 / 28) * i + performance.now() * 0.0005;
+        const inner = Math.min(width, height) * (0.28 + (i % 3) * 0.08);
+        const outer = Math.max(width, height);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+        ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      if (currentMode === 'anime') {
+        drawSpeedLines();
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > height + 20) { p.y = -20; p.x = Math.random() * width + 150; }
+          if (p.x < -20) { p.x = width + 20; }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = Math.random() > 0.2 ? 'rgba(255, 118, 184, 0.85)' : 'rgba(255, 208, 0, 0.8)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      } else {
+        particles.forEach((p, idx) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+          ctx.fill();
+
+          for (let j = idx + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 110) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0, 240, 255, ${0.12 * (1 - dist / 110)})`;
+              ctx.lineWidth = 0.8;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        });
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    initParticles();
+    renderWalls();
+    animate();
+  </script>
+</body>
+</html>
